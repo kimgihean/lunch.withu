@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 오늘 뭐 먹지? | 점심 추천 🌸</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script type="text/javascript" src="//dapi.kakao.com/v2/maps/sdk.js?appkey=<%= kakaoKey %>&libraries=services"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍱 오늘 뭐 먹지?</h1>
+            <p>오늘의 메뉴를 고민하는 당신을 위한 핑크빛 가이드!</p>
+        </header>
+
+        <!-- 점심 추천 섹션 -->
+        <section class="card">
+            <h2>✨ 오늘의 메뉴 추천</h2>
+            <div id="recommendation-display" class="recommend-result">
+                버튼을 눌러 추천을 받아보세요!
+            </div>
+            <div style="text-align: center;">
+                <button id="btn-recommend" class="btn">오늘 점심 추천받기 🎲</button>
+            </div>
+        </section>
+
+        <!-- 맛집 검색 및 등록 섹션 -->
+        <section class="card">
+            <h2>🔍 맛집 찾아보기</h2>
+            <div class="search-container">
+                <input type="text" id="search-keyword" placeholder="장소, 맛집 검색...">
+                <button id="btn-search" class="btn">검색</button>
+            </div>
+            <div id="search-results-list" class="search-results"></div>
+            <div id="map"></div>
+        </section>
+
+        <!-- 등록된 맛집 리스트 -->
+        <section class="card">
+            <h2>💖 내가 찜한 맛집들</h2>
+            <ul id="restaurant-list" class="restaurant-list">
+                <% restaurants.forEach(res => { %>
+                    <li class="restaurant-item">
+                        <div>
+                            <strong><%= res.name %></strong> <span class="badge"><%= res.category %></span>
+                            <br>
+                            <small><%= res.address %></small>
+                        </div>
+                    </li>
+                <% }); %>
+            </ul>
+        </section>
+    </div>
+
+    <script defer src="/js/main.js"></script>
+</body>
+</html>
